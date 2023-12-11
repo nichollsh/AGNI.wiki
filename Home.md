@@ -6,4 +6,4 @@ Surface boundary conditions are intended to be set by an interior model, so AGNI
 
 Pronounced: _ag-nee_. Named after the fire deity of Hinduism.
 
-See the other wiki pages for information on installing the code, running the code, and obtaining results.
+See the other wiki pages for information on installing the code, running the code, and obtaining results. The content of this wiki is outlined on the right hand side of this web page.
