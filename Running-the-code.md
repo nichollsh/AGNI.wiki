@@ -1,0 +1,1 @@
+To set up the code, follow the instructions on [[Setting up|Setting up]]
