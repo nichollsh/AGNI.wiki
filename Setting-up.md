@@ -12,7 +12,6 @@ The model has only been tested on Ubuntu and MacOS (ARM and x86-64). In theory i
 
 ## Installation instructions
 Currently, the code must be installed manually; automated installation is planned for a future update. Follow the steps below exactly.
-
 * `$ cd socrates`
 * `$ cp ../res/Mk_cmd_PLAT ./make/Mk_cmd where PLAT is your platform`
 * `$ ./build_code`
@@ -39,5 +38,10 @@ Currently, the code must be installed manually; automated installation is planne
 * `$ cd lib`
 * `$ make`
 * `$ cd ../../..`
-* You should end up in the root directory of the repository.
+* You will end up in the root directory of the repository.
+* You will also need to configure a Python environment that includes NumPy and SciPy.
+
+## Testing your installation
+The executable `demo_tests.jl` will run a series of tests to ensure that the model is producing the expected results.
+
 
