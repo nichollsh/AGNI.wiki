@@ -1,1 +1,1 @@
-To set up the code, follow the instructions on [[Setting up|Setting up]]
+To install the code, follow the instructions on [[Setting up|Setting up]]. Only read on once you have confirmed that the the model is working.
