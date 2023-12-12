@@ -20,8 +20,8 @@ The temperature profile (left) is solved such that energy is globally and locall
 
 We can then plot the outgoing emission spectrum (left) and normalised contribution function (right). The spectrum clearly demonstrates complex water absorption features, but reproduces blackbody emission at longer wavelengths. The normalised contribution function quantifies how much each pressure level contributes to the outgoing emission spectrum at a given wavelength; this is then plotted versus wavelength and pressure. 
 <p float="left">
-  <img src="https://raw.githubusercontent.com/nichollsh/AGNI/main/doc/example_withsolve/em.jpg" height="280"/>
-  <img src="https://raw.githubusercontent.com/nichollsh/AGNI/main/doc/example_withsolve/cf.jpg" height="280" /> 
+  <img src="https://raw.githubusercontent.com/nichollsh/AGNI/main/doc/example_withsolve/em.jpg" height="285"/>
+  <img src="https://raw.githubusercontent.com/nichollsh/AGNI/main/doc/example_withsolve/cf.jpg" height="285" /> 
 </p>
 
 
