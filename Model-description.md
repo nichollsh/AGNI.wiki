@@ -4,20 +4,35 @@ AGNI models a planetary atmosphere by treating it as a single column (1D) and sp
 ## Radiative transfer
 Radiative transfer (RT) refers to the transport of radiation energy through a medium subject to the characteristics of the medium. Radiation passing through an atmosphere is absorbed, emitted, scattered, and reflected. In the context of planetary atmospheres, we also have to handle their surfaces, cloud formation, and radiation from the host star.
 
-AGNI models RT using SOCRATES, a numerical code written by the UK Met Office, which is called by using a Julia interface originally written by Stuart Daines [(see their branch here)](https://code.metoffice.gov.uk/trac/socrates/browser/main/branches/dev/stuartdaines/r1126_julia_interface). SOCRATES solves the RT equation using a two-stream solution under a plane-parallel approximation. The atmosphere is assumed to be hydrostatically supported and to behave as an ideal gas. Opacity is calculated using the correlated-k approximation, with either random overlap or equivalent extinction used in mixtures.
+AGNI models RT using SOCRATES, a numerical code written by the UK Met Office, which is called by using a Julia interface originally written by Stuart Daines [(see their branch here)](https://code.metoffice.gov.uk/trac/socrates/browser/main/branches/dev/stuartdaines/r1126_julia_interface). SOCRATES solves the RT equation using a two-stream solution under a plane-parallel approximation. The atmosphere is assumed to be hydrostatically supported and to behave as an ideal gas. Opacity is calculated using the correlated-k approximation, with either random overlap or equivalent extinction used to account for overlapping absorption in mixtures of gases.
+
+We currently use the HITRAN linelist to generate absorption cross-sections for gaseous absorption. The MT_CKD model is used to estimate continuum absorption. Rayleigh scattering and (water) cloud radiative effects are also included in the RT.
 
 ## Convection
 Convection is a process that occurs across more than one spatial dimension, so it must be parameterised within 1D models like AGNI. In fact, it's often parameterised in 3D global circulation models, as resolving convection is numerically difficult. Two convection parameterisations are included within the model: convective adjustment (CA), and mixing length theory (MLT). 
 
-Heat capacities are calculated using the Shomate Equation with coefficients derived from the NIST website.
+CA forcibly adjusts a convectively unstable region of the atmosphere to the corresponding adiabat, while ensuring that enthalpy is conserved. Only dry adjustment is included in the model. This does not allow the convective energy fluxes to be calculated directly.
 
+MLT directly calculates the energy flux associated with convective heat transport, and thus is the preferred parameterisation within the model. It assumes that parcels of gas are diffused over a characteristic _mixing length_, transporting energy in the process.
+
+Heat capacities are temperature-dependent, calculated using the Shomate Equation with coefficients derived from the NIST website.
 
 ## Boundary conditions
-Surface boundary conditions are intended to be set by an interior model, so AGNI won't work as well for cooler planets. The model also includes a parameterised conductive 'skin' with a prescribed thickness and conductivity, allowing the surface temperature to be calculated according to the required conductive flux.
+The radiation component requires two boundary conditions:
+* The longwave upward-directed emission from the surface
+ - This is quantified by the radiating temperature $T_*$ of the surface, assuming blackbody emission with a fixed albedo.
+* The shortwave downward-directed flux from the star
+ - This is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle.
+
+The model has several options for setting the conditions at the surface. Since AGNI is developed for the purpose of being coupled to an interior-evolution model, a parameterised conductive 'skin' with a prescribed thickness and conductivity may be included, which sets the surface (radiative) temperature such that the skin carries the required conductive flux. More traditional surface conditions are also available.
 
 
 ## Obtaining a solution
-The model first uses a multistep Adams-Bashforth integrator which integrates the heating rates at each level until fluxes are roughly balanced; this state then provides the initial guess for a Newton-Raphson-Backtracking method which achieves strict flux continuity.
+AGNI is designed for modelling planetary atmospheres with high surface pressures and temperatures. This means that the radiative timescale differs by several orders of magnitude across the column, which makes obtaining a solution difficult. 
+
+The model first uses a multistep Adams-Bashforth integrator to integrate the heating rates at each level over time. This is very robust to the initial conditions provided, but is not able to obtain an energy-conserving solution very quickly. Various optimisations can be used, such as allowing each level to evolve on its own timescale, which provides unphysical intermediate solutions but a physical final state. Time-stepping methods such as these are used in other radiative-convective models (with their own enhancements) such as HELIOS and Exo_k.
+
+To obtain a temperature structure solution that conserves energy more strictly than the time-stepping method, a Newton-Raphson-Backtracking algorithm is used to balance the energy fluxes throughout the column. This algorithm can find the roots of the nonlinear system formed by the flux divergence at each level, with cell-centre temperatures used as the independent variables. This method has been used in a handful of planetary radiative-convective models (e.g. ATMO), but is more commonly used by the stellar physics community.
 
 ## Other features
 
