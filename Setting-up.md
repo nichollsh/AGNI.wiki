@@ -19,7 +19,7 @@ Currently, the code must be installed manually; automated installation is planne
 * `$ cd julia`
 * `$ julia`
 * `julia> ]`
-* `(@v1.9) pkg> add OffsetArrays Revise PCHIPInterpolation LaTeXStrings Plots NCDatasets DataStructures Glob ArgParse NLsolve LineSearches` 
+* `(@v1.9) pkg> add OffsetArrays Revise PCHIPInterpolation LaTeXStrings Plots NCDatasets DataStructures Glob ArgParse`  
 * `(@v1.9) pkg> activate .`
 * Press backspace
 * `julia> cd("src")`
