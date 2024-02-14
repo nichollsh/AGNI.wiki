@@ -18,27 +18,25 @@ MLT directly calculates the energy flux associated with convective heat transpor
 Heat capacities are temperature-dependent, calculated using the Shomate Equation with coefficients derived from the NIST website.
 
 ## Boundary conditions
-The radiation component requires two boundary conditions:
-* The longwave upward-directed emission from the surface
- - This is quantified by the radiating temperature $T_*$ of the surface, assuming blackbody emission with a fixed albedo.
-* The shortwave downward-directed flux from the star
- - This is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle.
-
-The model has several options for setting the conditions at the surface. Since AGNI is developed for the purpose of being coupled to an interior-evolution model, a parameterised conductive 'skin' with a prescribed thickness and conductivity may be included, which sets the surface (radiative) temperature such that the skin carries the required conductive flux. More traditional surface conditions are also available.
+The radiation component requires two boundary conditions on the energy. There are currently three options for the BC configuration, all of which take the shortwave downward-directed flux from the star as the first BC: this is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle. For the second BC, options are:
+*  Fixed surface brightness temperature, set by $T_*$, assuming blackbody emission with a fixed albedo. The bottom-most temperature of the column is extrapolated from the rest of the profile.
+*  Fixed surface brightness temperature, with the bottom-most temperature also fixed at the same value.
+*  Variable surface temperature, set by energy transport through a solid conductive boundary layer (CBL). $T_* = T_m - Fd/k$, where $T_m$ is the interior mantle temperature, while $k$ & $d$ are material properties. $F$ is set by requiring flux conservation.
+*  An interior temperature $T_{int}$ represents the rate at which a planet is emitting energy. Fluxes will be solved with the requirement that $\sigma T_{int}^4$ is being transported upwards throughout the column.
 
 
 ## Obtaining a solution
-AGNI is designed for modelling planetary atmospheres with high surface pressures and temperatures. This means that the radiative timescale differs by several orders of magnitude across the column, which makes obtaining a solution difficult. 
+AGNI is designed for modelling planetary atmospheres with high surface pressures and temperatures. This means that the radiative timescale differs by several orders of magnitude across the column, which makes obtaining a solution difficult. The model contains a suite of methods for obtaining a solution.
 
-The model first uses a multistep Adams-Bashforth integrator to integrate the heating rates at each level over time. This is very robust to the initial conditions provided, but is not able to obtain an energy-conserving solution very quickly. Various optimisations can be used, such as allowing each level to evolve on its own timescale, which provides unphysical intermediate solutions but a physical final state. Time-stepping methods such as these are used in other radiative-convective models (with their own enhancements) such as HELIOS and Exo_k.
+### Time-stepping
+AGNI implements a multistep Adams-Bashforth integrator to integrate the heating rates at each level over time. This is very robust to the initial conditions provided, but is not able to obtain an energy-conserving solution very quickly. Various optimisations can be used, such as allowing each level to evolve on its own timescale, which provides unphysical intermediate solutions but a physical final state. Time-stepping methods such as these are used in other radiative-convective models (with their own enhancements) such as HELIOS and Exo_k.
 
-To obtain a temperature structure solution that conserves energy more strictly than the time-stepping method, the Newton-Raphson method is used to balance the energy fluxes throughout the column. This algorithm obtains the roots of the nonlinear system formed by the flux divergence at each level, with cell-centre temperatures used as the independent variables. Finite-difference methods are used to estimate the jacobian matrix in this case. This method has been used in a handful of planetary radiative-convective models (e.g. ATMO), but is more commonly used by the stellar physics community.
+### Solving a non-linear system
+To obtain a temperature structure solution that conserves energy more strictly than the time-stepping method, it is possible to construct the model as a system of non-linear equations $\vec{r}(\vec{x})$. This algorithm obtains the roots of the nonlinear system formed by the flux divergence at each level $r$, with cell-centre temperatures used as the independent variables $x$. Finite-difference methods are used to estimate the jacobian matrix in this case. This method has been used in a handful of planetary radiative-convective models (e.g. ATMO), but is more commonly used by the stellar physics community. Currently implemented solvers: Newton-Raphson, Gauss-Newton, and Levenberg-Marquardt.
 
 ## Other features
-
-Contribution function, emission spectra, etc.
-
+AGNI can calculate emission spectra, provided with T(p) and the volume mixing ratios of the gases. This is performed using the same RT as the RCE calculations, so is limited in resolution by the choice of correlated-k bands. Similarly, the the contribution function can also be calculated.
 
 ## Julia and Fortran
 
-AGNI is primarily written in Julia, while SOCRATES itself is written in Fortran. 
+AGNI is primarily written in Julia, while SOCRATES itself is written in Fortran. Julia was chosen because it allows the SOCRATES binaries to be included in the precompiled code, which significantly improves performance.
