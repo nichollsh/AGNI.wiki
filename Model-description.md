@@ -1,14 +1,14 @@
-## Overview 
+# Overview 
 AGNI models a planetary atmosphere by treating it as a single column (1D) and splitting it up into levels of finite thickness. These levels are defined in pressure-space, and are arranged logarithmically between the surface and the top of the atmosphere. Quantities such as pressure and temperature are calculated at level-centres and level-edges, while energy fluxes are calculated only at the edges, and thermodynamic properties (e.g. heat capacity) are calculated only at their centres.
 
-## Radiative transfer
+# Radiative transfer
 Radiative transfer (RT) refers to the transport of radiation energy through a medium subject to the characteristics of the medium. Radiation passing through an atmosphere is absorbed, emitted, scattered, and reflected. In the context of planetary atmospheres, we also have to handle their surfaces, cloud formation, and radiation from the host star.
 
 AGNI models RT using SOCRATES, a numerical code written by the UK Met Office, which is called by using a Julia interface originally written by Stuart Daines [(see their branch here)](https://code.metoffice.gov.uk/trac/socrates/browser/main/branches/dev/stuartdaines/r1126_julia_interface). SOCRATES solves the RT equation using a two-stream solution under a plane-parallel approximation. The atmosphere is assumed to be hydrostatically supported and to behave as an ideal gas. Opacity is calculated using the correlated-k approximation, with either random overlap or equivalent extinction used to account for overlapping absorption in mixtures of gases.
 
 We currently use the HITRAN linelist to generate absorption cross-sections for gaseous absorption. The MT_CKD model is used to estimate continuum absorption. Rayleigh scattering and (water) cloud radiative effects are also included in the RT.
 
-## Convection
+# Convection
 Convection is a process that occurs across more than one spatial dimension, so it must be parameterised within 1D models like AGNI. In fact, it's often parameterised in 3D global circulation models, as resolving convection is numerically difficult. Two convection parameterisations are included within the model: convective adjustment (CA), and mixing length theory (MLT). 
 
 CA forcibly adjusts a convectively unstable region of the atmosphere to the corresponding adiabat, while ensuring that enthalpy is conserved. Only dry adjustment is included in the model. This does not allow the convective energy fluxes to be calculated directly.
@@ -17,7 +17,7 @@ MLT directly calculates the energy flux associated with convective heat transpor
 
 Heat capacities are temperature-dependent, calculated using the Shomate Equation with coefficients derived from the NIST website.
 
-## Boundary conditions
+# Boundary conditions
 The radiation component requires two boundary conditions on the energy. There are currently three options for the BC configuration, all of which take the shortwave downward-directed flux from the star as the first BC: this is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle. For the second BC, options are:
 *  Fixed surface brightness temperature, set by $T_*$, assuming blackbody emission with a fixed albedo. The bottom-most temperature of the column is extrapolated from the rest of the profile.
 *  Fixed surface brightness temperature, with the bottom-most temperature also fixed at the same value.
@@ -25,7 +25,7 @@ The radiation component requires two boundary conditions on the energy. There ar
 *  An interior temperature $T_{int}$ represents the rate at which a planet is emitting energy. Fluxes will be solved with the requirement that $\sigma T_{int}^4$ is being transported upwards throughout the column.
 
 
-## Obtaining a solution
+# Obtaining a solution
 AGNI is designed for modelling planetary atmospheres with high surface pressures and temperatures. This means that the radiative timescale differs by several orders of magnitude across the column, which makes obtaining a solution difficult. The model contains a suite of methods for obtaining a solution.
 
 ### A) Time-stepping
@@ -37,9 +37,9 @@ To obtain a temperature structure solution that conserves energy more strictly t
 ### C) Black-box optimisation
 Similarly to the non-linear system, we can solve $x$ such that $|| \vec{r}(\vec{x}) ||$ is minimised, by treating the calculation of $r$ as a black-box which is non-differentiable. This does not require a calculation of the Jacobian, and is robust but slow. **This is experimental, and uses the Mesh Adaptive Direct Search method implemented by the NOMAD library**.
 
-## Other features
+# Other features
 AGNI can calculate emission spectra, provided with T(p) and the volume mixing ratios of the gases. This is performed using the same RT as the RCE calculations, so is limited in resolution by the choice of correlated-k bands. Similarly, the the contribution function can also be calculated.
 
-## Julia and Fortran
+# Julia and Fortran
 
 AGNI is primarily written in Julia, while SOCRATES itself is written in Fortran. Julia was chosen because it allows the SOCRATES binaries to be included in the precompiled code, which significantly improves performance.
