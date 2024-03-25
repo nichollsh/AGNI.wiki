@@ -1,12 +1,13 @@
 To install the code, follow the instructions on [[Setting up|Setting up]]. Only read-on once you have confirmed that the code is working.
 
 ## Running the model
+Physical and numerical parameters are passed to AGNI using a configuration file in the TOML format. There are example configurations in `res/config/`. The default configuration file contains comments explaining the purpose of each parameter. Explanations for some of the parameters are provided below. 
 
-## Parameters
-There are several parameters to the model. These may be passed to the CLI as arguments, but many are also required when running the debugging script. For information on these parameters, simply run `./agni_cli.jl --help` or refer to the source code of that file.
+To run the model, simply execute `./agni.jl [cfg]` where `[cfg]` is the path to the required configuration file. If `[cfg]` is not passed, then the default configuration will be used.
 
-
+## Parameters 
+To be completed.
 
 ## Outputs
-Results are optionally plotted (and animated), and may be saved as NetCDF or CSV files. 
+Results are optionally plotted and animated, and may be saved as NetCDF or CSV files. 
 
