@@ -1,5 +1,5 @@
 ## Computer requirements
-The model has only been tested on Ubuntu and MacOS (ARM and x86-64). In theory it should work for other versions of Linux, as long as they have the required libraries. The model is not multithreaded; the recommended minimum configuration is 4 cores and 4 GB of memory.
+The model has only been tested on Ubuntu and MacOS (ARM and x86-64). In theory it should work for other versions of GNU/Linux, as long as they have the required libraries. The model is not multithreaded; the recommended minimum configuration is 4 cores and 4 GB of memory.
 
 ## Software requirements
 * Julia (version 1.9.1 or later)
@@ -19,7 +19,7 @@ Currently, the code must be installed manually; automated installation is planne
 * `$ cd julia`
 * `$ julia`
 * `julia> ]`
-* `(@v1.9) pkg> add OffsetArrays Revise PCHIPInterpolation LaTeXStrings Plots NCDatasets DataStructures Glob ArgParse`  
+* `(@v1.9) pkg> add OffsetArrays Revise PCHIPInterpolation LaTeXStrings Plots NCDatasets DataStructures Glob ArgParse LogginExtras`  
 * `(@v1.9) pkg> activate .`
 * Press backspace
 * `julia> cd("src")`
