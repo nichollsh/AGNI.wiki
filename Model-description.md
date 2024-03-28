@@ -17,12 +17,15 @@ MLT directly calculates the energy flux associated with convective heat transpor
 
 Heat capacities are temperature-dependent, calculated using the Shomate Equation with coefficients derived from the NIST website.
 
-# Boundary conditions
-The radiation component requires two boundary conditions on the energy. There are currently three options for the BC configuration, all of which take the shortwave downward-directed flux from the star as the first BC: this is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle. For the second BC, options are:
-*  Fixed surface brightness temperature, set by $T_*$, assuming blackbody emission with a fixed albedo. The bottom-most temperature of the column is extrapolated from the rest of the profile.
-*  Fixed surface brightness temperature, with the bottom-most temperature also fixed at the same value.
-*  Variable surface temperature, set by energy transport through a solid conductive boundary layer (CBL). $T_* = T_m - Fd/k$, where $T_m$ is the interior mantle temperature, while $k$ & $d$ are material properties. $F$ is set by requiring flux conservation.
-*  An interior temperature $T_{int}$ represents the rate at which a planet is emitting energy. Fluxes will be solved with the requirement that $\sigma T_{int}^4$ is being transported upwards throughout the column.
+# Solar flux
+The radiation component requires two boundary conditions the energy. The first is the shortwave downward-directed flux from the star at the top of the atmosphere. This is quantified by the instellation, a scale factor, a grey bond albedo, and the solar zenith angle. All of these may be provided to the model through the configuration file.
+
+# Solution types
+Depending on the system you wish to model, it is necessary to tell AGNI what kind of solution to solve for. There are currently a few options available set by the `solution_type` variable.   
+* (0) Aim to conserve energy fluxes throughout the column. The surface temperature is set at $T_s$ assuming blackbody emission with a fixed surface albedo. The bottom-most temperature value in the column is extrapolated from the rest of the profile.
+* (1) Same as 0, but the bottom-most temperature value is fixed equal to $T_s$.
+* (2) Aim to conserve energy fluxes throughout the column. The surface temperature is set by energy transport through a solid conductive boundary layer (CBL) such that $T_s = T_m - Fd/k$, where $T_m$ is the interior mantle temperature, while $k$ and $d$ are material properties. 
+* (3) Solve for a state such that the flux carried at each level is equal to $\sigma T_{\text{eff}}^4$. In this case, $T_{\text{eff}}$ represents the rate at which a planet is losing energy into space. 
 
 
 # Obtaining a solution
