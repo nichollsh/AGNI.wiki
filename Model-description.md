@@ -34,9 +34,6 @@ AGNI implements a multistep Adams-Bashforth integrator to integrate the heating 
 ### B) Solving a non-linear system
 To obtain a temperature structure solution that conserves energy more strictly than the time-stepping method, it is possible to construct the model as a system of non-linear equations $\vec{r}(\vec{x})$. This algorithm obtains the roots of the nonlinear system formed by the flux divergence at each level $r$, with cell-centre temperatures used as the independent variables $x$. Finite-difference methods are used to estimate the jacobian matrix in this case. This method has been used in a handful of planetary radiative-convective models (e.g. ATMO), but is more commonly used by the stellar physics community. Currently implemented solvers: Newton-Raphson, Gauss-Newton, and Levenberg-Marquardt.
 
-### C) Black-box optimisation
-Similarly to the non-linear system, we can solve $x$ such that $|| \vec{r}(\vec{x}) ||$ is minimised, by treating the calculation of $r$ as a black-box which is non-differentiable. This does not require a calculation of the Jacobian, and is robust but slow. **This is experimental, and uses the Mesh Adaptive Direct Search method implemented by the NOMAD library**.
-
 # Other features
 AGNI can calculate emission spectra, provided with T(p) and the volume mixing ratios of the gases. This is performed using the same RT as the RCE calculations, so is limited in resolution by the choice of correlated-k bands. Similarly, the the contribution function can also be calculated.
 
