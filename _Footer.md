@@ -1,2 +1,1 @@
-Open source under the Clear BSD License.     
-Copyright (c) 2024 Harrison Nicholls. All rights reserved.
+This wiki is open source under the Clear BSD License. Copyright 2024 Harrison Nicholls. 
