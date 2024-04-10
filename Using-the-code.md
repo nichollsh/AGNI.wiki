@@ -33,8 +33,10 @@ Confusing parameters:
   - `str`, `arg` : apply an isothermal stratosphere at `arg` kelvin.
   - `iso`, `arg` : set the whole atmosphere to be isothermal at `arg` kelvin
   - `csv`, `arg` : set the temperature profile using the CSV file at the file path `arg`
+  - `con`, `arg` : apply Clausius-Clapeyron saturation curve for the gas `arg`
+  - `sat` : ensure that no supersaturation occurs at the surface by removing gases as required    
 
-To be continued.
+    For example, setting `initial_state = ["dry", "sat", "H2O", "str", "180"]` will set T(p) to follow the dry adiabat from the surface, the water condensation curve above that, and then to be isothermal at 180 K until the top of the model.
 
 
 ## Outputs
