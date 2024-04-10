@@ -13,6 +13,30 @@ Broadly, the configuration files are broken up into four sections:
 * `[execution]` describes what the model should do
 * `[plots]` describes which kind of plot to produce
 
+Confusing parameters:
+* `solution_type` tells the model which state to solve for. The allowed values (integers) are...
+  - 0 : zero flux divergence at fixed `tmp_surf`, extrapolated `tmpl[end]`
+  - 1 : zero flux divergence at fixed `tmp_surf`, constant `tmpl[end]`
+  - 2 : zero flux divergence, with `tmp_surf` set such that the conductive skin (CBL) conserves energy flux
+  - 3 : the net upward flux at each layer is equal to `flux_eff = sigma * tmp_eff^4`
+  - 4 : zero flux divergence and `OLR = target_olr`
+
+* `solvers` tells the model which solvers to use. This is a list of strings, so multiple solvers can be applied sequentially. An empty string is always appended to the end of this list. Allowed solvers are...
+  - [empty string] : no solving takes place, so the model just calculates fluxes using the initial state
+  - `newton` : the Newton-Raphson algorithm is used
+  - `gauss`  : the Gauss-Newton algorithm is used 
+  - `levenberg` : the Levenberg–Marquardt algorithm is used 
+  - `timestep` : a timestepping method is applied using the Adams-Bashforth method
+
+* `initial_state` describes the initial temperature profile applied to the atmosphere. This is a list of strings which are applied in the given order, which allows the user to describe a specific state as required. The descriptors are listed below, some of which take a single argument that needs to immediately follow the descriptor in the list order.
+  - `dry` : integrate the dry adiabatic lapse rate from the surface upwards
+  - `str`, `arg` : apply an isothermal stratosphere at `arg` kelvin.
+  - `iso`, `arg` : set the whole atmosphere to be isothermal at `arg` kelvin
+  - `csv`, `arg` : set the temperature profile using the CSV file at the file path `arg`
+
+To be continued.
+
+
 ## Outputs
 Results are optionally plotted and animated, and data will be saved as NetCDF or CSV files. 
 
