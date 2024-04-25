@@ -11,7 +11,7 @@ The model has only been tested on Ubuntu and MacOS (ARM and x86-64). In theory i
 ## Installation instructions
 Currently, the code must be installed manually; automated installation is planned for a future update. Follow the steps below exactly.
 * `$ cd socrates`
-* `$ cp ../res/Mk_cmd_PLAT ./make/Mk_cmd where PLAT is your platform`
+* `$ ./configure`
 * `$ ./build_code`
 * `$ source set_rad_env`
 * `$ cd julia`
