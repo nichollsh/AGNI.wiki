@@ -27,7 +27,6 @@ Currently, the code must be installed manually; automated installation is planne
 * `$ make`
 * `$ cd ../../..`
 * You will end up in the root directory of the repository.
-* **You will also need to configure a Python environment that includes NumPy and SciPy.**
 * Note that the first execution of the code on your machine will be slow to start, as Julia will need to perform some optimisation and precompilation steps.
 
 ## Testing your installation
