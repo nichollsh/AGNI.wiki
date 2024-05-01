@@ -13,7 +13,7 @@ Broadly, the configuration files are broken up into four sections:
 * `[execution]` describes what the model should do
 * `[plots]` describes which kind of plot to produce
 
-Confusing parameters:
+Specific parameters:
 * `solution_type` tells the model which state to solve for. The allowed values (integers) are...
      - 0 : zero flux divergence at fixed `tmp_surf`, extrapolated `tmpl[end]`
      - 1 : zero flux divergence at fixed `tmp_surf`, constant `tmpl[end]`
