@@ -30,6 +30,8 @@ Currently, the code must be installed manually; automated installation is planne
 * You will end up in the root directory of the repository.
 * Note that the first execution of the code on your machine will be slow to start, as Julia will need to perform some optimisation and precompilation steps.
 
+If you want to couple to FastChem, that program will also need to be compiled separately. See the instructions [here](https://exoclime.github.io/FastChem/sections/installation.html#configuration-and-compilation-with-cmake).
+
 ## Testing your installation
 The executable `demo_tests.jl` will run a series of tests to ensure that the model is producing the expected results.
 
